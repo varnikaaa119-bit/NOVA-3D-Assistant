@@ -1,3 +1,4 @@
+import json
 import os
 import tempfile
 import unittest
@@ -27,15 +28,16 @@ class MemoryStoreTests(unittest.TestCase):
         first = memory_store.new_session()
         second = memory_store.new_session()
         self.assertNotEqual(first, second)
+        self.assertEqual(len(first), 32)
         self.assertTrue(os.path.exists(self.memory_file))
 
     def test_messages_are_saved_and_returned_in_order(self):
         session_id = memory_store.new_session()
         memory_store.add_message(session_id, "user", "Hello")
         memory_store.add_message(session_id, "assistant", "Hi there")
-        history = memory_store.history(session_id)
-        self.assertEqual([item["content"] for item in history], ["Hello", "Hi there"])
-        self.assertEqual([item["role"] for item in history], ["user", "assistant"])
+        messages = memory_store.history(session_id)
+        self.assertEqual([item["content"] for item in messages], ["Hello", "Hi there"])
+        self.assertEqual([item["role"] for item in messages], ["user", "assistant"])
 
     def test_history_respects_limit(self):
         session_id = memory_store.new_session()
@@ -45,6 +47,23 @@ class MemoryStoreTests(unittest.TestCase):
             [item["content"] for item in memory_store.history(session_id, 2)],
             ["2", "3"],
         )
+
+    def test_invalid_roles_are_rejected(self):
+        with self.assertRaises(ValueError):
+            memory_store.add_message("a" * 32, "system", "not allowed")
+
+    def test_corrupt_storage_is_recovered_as_empty(self):
+        os.makedirs(self.data_dir, exist_ok=True)
+        with open(self.memory_file, "w", encoding="utf-8") as file:
+            file.write("{not-json")
+        self.assertEqual(memory_store.history("a" * 32), [])
+
+    def test_writes_are_valid_json(self):
+        session_id = memory_store.new_session()
+        memory_store.add_message(session_id, "user", "persisted")
+        with open(self.memory_file, encoding="utf-8") as file:
+            payload = json.load(file)
+        self.assertEqual(payload[session_id]["messages"][0]["content"], "persisted")
 
 
 if __name__ == "__main__":

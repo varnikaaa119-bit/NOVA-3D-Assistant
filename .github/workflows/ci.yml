@@ -2,9 +2,12 @@ name: NOVA CI
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - 'audit/**'
   pull_request:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
