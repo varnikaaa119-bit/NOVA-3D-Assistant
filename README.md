@@ -1,5 +1,7 @@
 # NOVA — 3D Personal AI Assistant
 
+[![NOVA CI](https://github.com/varnikaaa119-bit/NOVA-3D-Assistant/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/varnikaaa119-bit/NOVA-3D-Assistant/actions/workflows/ci.yml)
+
 A visually immersive 3D AI personal assistant built with **Python, FastAPI, Three.js and JavaScript**. NOVA combines an interactive energy orb, a conversational interface, optional LLM integration and local conversation memory.
 
 ## 🖥️ Interface Preview
@@ -107,6 +109,16 @@ Open your browser:
 ```text
 http://127.0.0.1:8000
 ```
+
+## 🧪 Tests
+
+Run the automated unit tests from the project root:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The test suite covers offline assistant responses, arithmetic helpers, and JSON-backed conversation memory. GitHub Actions runs these tests on pushes and pull requests targeting `main`.
 
 ## ⚙️ Configuration
 
