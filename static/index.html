@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVA · 3D Personal Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- 3D canvas -->
+  <canvas id="orb-canvas"></canvas>
+  <div class="vignette"></div>
+
+  <!-- Loader -->
+  <div id="loader">
+    <div class="loader-orb"></div>
+    <p>charging NOVA…</p>
+  </div>
+
+  <!-- Header -->
+  <header class="hud hud-top">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <h1>NOVA</h1>
+    </div>
+    <div class="status">
+      <span class="status-pulse" id="status-pulse"></span>
+      <span id="status-text">online — ask me anything</span>
+    </div>
+    <div class="hud-actions">
+      <button id="voice-btn" class="chip" title="Voice input / read replies aloud">
+        <svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+        voice
+      </button>
+      <button id="new-chat-btn" class="chip accent" title="Start a fresh conversation">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-width="2.4" stroke-linecap="round"/></svg>
+        new chat
+      </button>
+    </div>
+  </header>
+
+  <!-- Hint -->
+  <div class="hint" id="hint">drag to orbit &nbsp;·&nbsp; click the orb to poke it</div>
+
+  <!-- Chat panel -->
+  <aside class="chat-panel" id="chat-panel">
+    <div class="chat-header">
+      <span class="chat-title">conversation</span>
+      <span class="chat-glowline"></span>
+    </div>
+
+    <div class="messages" id="messages"></div>
+
+    <div class="quick-prompts" id="quick-prompts">
+      <button data-prompt="What time is it?">⏰ What time is it?</button>
+      <button data-prompt="Tell me a joke">😄 Tell me a joke</button>
+      <button data-prompt="Who are you?">✨ Who are you?</button>
+      <button data-prompt="128 * 46 + 12 =">🧮 128 × 46 + 12</button>
+    </div>
+
+    <form class="input-bar" id="chat-form">
+      <button type="button" id="mic-btn" class="icon-btn" title="Talk to NOVA">
+        <svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+      </button>
+      <input id="chat-input" type="text" placeholder="Ask NOVA anything…" autocomplete="off" maxlength="2000" />
+      <button type="submit" id="send-btn" class="icon-btn send" title="Send">
+        <svg viewBox="0 0 24 24"><path d="M3 11.5 21 3l-8.5 18-2.2-7.3L3 11.5Z"/></svg>
+      </button>
+    </form>
+  </aside>
+
+  <script type="module" src="/static/js/orb.js"></script>
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
