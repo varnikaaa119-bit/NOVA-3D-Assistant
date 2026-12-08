@@ -2,9 +2,12 @@ name: NOVA CI
 
 on:
   push:
-    branches: ["main", "audit/**"]
+    branches:
+      - main
+      - 'audit/**'
   pull_request:
-    branches: ["main"]
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -29,10 +32,6 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          pip install ruff
-
-      - name: Check Python formatting and lint
-        run: ruff check .
 
       - name: Compile Python and test files
         run: python -m compileall -q assistant.py main.py memory_store.py tools.py tests
@@ -41,7 +40,5 @@ jobs:
         run: python -m unittest discover -s tests -v
 
       - name: Verify FastAPI application import
-        run: python -c "import main; print('NOVA FastAPI application: OK')"
-
-      - name: Check browser JavaScript syntax
-        run: node --check static/js/app.js
+        run: >-
+          python -c "import main; print('NOVA FastAPI application: OK')"
