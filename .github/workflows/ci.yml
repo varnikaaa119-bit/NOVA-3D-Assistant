@@ -34,4 +34,4 @@ jobs:
         run: python -m compileall -q assistant.py main.py memory_store.py tools.py
 
       - name: Verify FastAPI application import
-        run: python -c "import main; print('NOVA FastAPI application: OK')"
+        run: python -c 'import main; print("NOVA FastAPI application: OK")'
