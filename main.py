@@ -23,12 +23,11 @@ class ChatIn(BaseModel):
     message: Annotated[str, Field(min_length=1, max_length=4000)]
     session_id: Annotated[str | None, Field(default=None, min_length=12, max_length=32)]
 
-    @field_validator("message")
+    @field_validator("message", mode="before")
     @classmethod
     def message_must_not_be_blank(cls, value: str) -> str:
-        value = value.strip()
-        if not value:
-            raise ValueError("Message cannot be blank")
+        if isinstance(value, str):
+            value = value.strip()
         return value
 
     @field_validator("session_id")

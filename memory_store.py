@@ -42,8 +42,11 @@ def _load() -> dict[str, dict[str, Any]]:
             and item.get("role") in _ALLOWED_ROLES
             and isinstance(item.get("content"), str)
         ]
+        created = session.get("created", 0)
+        if not isinstance(created, (int, float)) or isinstance(created, bool):
+            created = 0
         valid[session_id] = {
-            "created": session.get("created", 0),
+            "created": created,
             "messages": valid_messages[-MAX_MESSAGES:],
         }
     return valid
