@@ -30,8 +30,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Compile Python files
-        run: python -m compileall -q assistant.py main.py memory_store.py tools.py
+      - name: Compile Python and test files
+        run: python -m compileall -q assistant.py main.py memory_store.py tools.py tests
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
 
       - name: Verify FastAPI application import
         run: >-
