@@ -33,15 +33,9 @@ class MemoryStoreTests(unittest.TestCase):
         session_id = memory_store.new_session()
         memory_store.add_message(session_id, "user", "Hello")
         memory_store.add_message(session_id, "assistant", "Hi there")
-        self.assertEqual(
-            memory_store.history(session_id),
-            [
-                unittest.mock.ANY,
-                unittest.mock.ANY,
-            ],
-        )
         history = memory_store.history(session_id)
         self.assertEqual([item["content"] for item in history], ["Hello", "Hi there"])
+        self.assertEqual([item["role"] for item in history], ["user", "assistant"])
 
     def test_history_respects_limit(self):
         session_id = memory_store.new_session()
