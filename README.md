@@ -2,6 +2,10 @@
 
 A visually immersive 3D AI personal assistant built with **Python, FastAPI, Three.js and JavaScript**. NOVA combines an interactive energy orb, a conversational interface, optional LLM integration and local conversation memory.
 
+## 🖥️ Interface Preview
+
+A verified screenshot of the running NOVA interface will be added here. No screenshot is currently tracked in the repository, so this section is intentionally left without a placeholder image.
+
 ## ✨ Features
 
 - **Interactive 3D Orb:** A dynamic Three.js experience powered by custom GLSL shaders and visual effects.
