@@ -2,165 +2,164 @@
 
 [![NOVA CI](https://github.com/varnikaaa119-bit/NOVA-3D-Assistant/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/varnikaaa119-bit/NOVA-3D-Assistant/actions/workflows/ci.yml)
 
-A visually immersive 3D AI personal assistant built with **Python, FastAPI, Three.js and JavaScript**. NOVA combines an interactive energy orb, a conversational interface, optional LLM integration and local conversation memory.
+A visually immersive 3D personal assistant built with **Python, FastAPI, Three.js and JavaScript**. NOVA combines an interactive energy orb, a conversational interface, an optional OpenAI-compatible LLM connection and local conversation memory.
 
-## 🖥️ Interface Preview
+## Features
 
-A verified screenshot of the running NOVA interface will be added here. No screenshot is currently tracked in the repository, so this section is intentionally left without a placeholder image.
+- **Interactive 3D orb:** Three.js scene with custom GLSL shaders, particles, bloom and pointer interaction.
+- **Configurable AI connection:** Uses the existing OpenAI-compatible Chat Completions integration and environment-based model configuration.
+- **Offline fallback:** Built-in responses for greetings, time, date, arithmetic and jokes when no API key is configured or the provider is unavailable.
+- **Conversation memory:** Local JSON-backed session history, bounded per session and stored atomically.
+- **Voice interaction:** Browser speech recognition and speech synthesis where supported.
+- **Responsive chat interface:** Quick prompts, typing state, voice controls and new-chat support.
 
-## ✨ Features
+## Technology
 
-- **Interactive 3D Orb:** A dynamic Three.js experience powered by custom GLSL shaders and visual effects.
-- **AI-Powered Conversations:** Connect an OpenAI-compatible chat-completions API using your own configuration.
-- **Offline Assistant:** Works without an API key, with built-in responses for greetings, time, date, arithmetic and jokes.
-- **Conversation Memory:** Maintains session-based chat history using local JSON storage.
-- **Voice Interaction:** Browser-based speech recognition and text-to-speech support.
-- **Interactive Chat UI:** Quick prompts, typing indicators, conversation status and new-chat functionality.
-- **Configurable AI Model:** Customize the API endpoint and model through environment variables.
-
-## 🛠️ Technology Stack
-
-| Area | Technologies |
+| Area | Technology |
 |---|---|
-| Backend | Python, FastAPI |
-| AI Integration | OpenAI-compatible Chat Completions API |
-| Frontend | HTML5, CSS3, JavaScript |
-| 3D Graphics | Three.js, GLSL Shaders |
-| API Server | Uvicorn |
-| Data Storage | JSON-based local conversation memory |
-| Configuration | Python dotenv |
+| Backend | Python, FastAPI, Uvicorn |
+| AI API | OpenAI-compatible Chat Completions |
+| Frontend | HTML, CSS, JavaScript |
+| 3D graphics | Three.js, GLSL shaders |
+| Local storage | JSON file |
 
-## 📁 Project Structure
+## Project layout
 
 ```text
 NOVA-3D-Assistant/
-│
+├── .github/workflows/ci.yml
 ├── static/
-│   ├── css/
-│   │   └── style.css
-│   ├── js/
-│   │   ├── app.js
-│   │   └── orb.js
+│   ├── css/style.css
+│   ├── js/app.js
+│   ├── js/orb.js
 │   └── index.html
-│
-├── data/                  # Local memory; excluded from Git
-│
-├── assistant.py           # AI logic and offline fallback
-├── main.py                # FastAPI application
-├── memory_store.py        # Conversation memory management
-├── tools.py               # Time, date and calculator tools
-│
-├── .env.example           # Example configuration
+├── tests/
+│   ├── test_assistant.py
+│   ├── test_main.py
+│   ├── test_memory_store.py
+│   └── test_tools.py
+├── .editorconfig
+├── .env.example
 ├── .gitignore
+├── assistant.py
+├── main.py
+├── memory_store.py
 ├── requirements.txt
+├── tools.py
 └── README.md
 ```
 
-## 🚀 Getting Started
+The `data/` directory is created at runtime and is intentionally excluded from Git. It contains local conversation history.
 
-### 1. Clone the repository
+## Run locally
+
+### 1. Clone and enter the project
 
 ```bash
 git clone https://github.com/varnikaaa119-bit/NOVA-3D-Assistant.git
 cd NOVA-3D-Assistant
 ```
 
-### 2. Create a virtual environment
+### 2. Create and activate a virtual environment
 
-**Windows PowerShell:**
+Windows PowerShell:
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
+macOS/Linux:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
 ### 3. Install dependencies
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-### 4. Configure environment variables
+### 4. Configure the optional LLM integration
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Edit `.env` to configure your AI provider:
+Set the provider credentials and endpoint in `.env`:
 
 ```env
-LLM_API_KEY=your_api_key_here
+LLM_API_KEY=
 LLM_BASE_URL=https://api.openai.com/v1
 LLM_MODEL=gpt-4o-mini
 ```
 
-The API key is optional. Without it, NOVA uses its built-in offline assistant.
+The model name, system prompt, temperature and provider integration are intentionally kept as configured in the existing project. The API key is optional; without it, NOVA uses the offline fallback.
 
-**Important:** Never commit your actual `.env` file or expose API credentials publicly.
+**Never commit your real `.env` file or publish API credentials.**
 
-### 5. Start NOVA
+### 5. Start the server
 
 ```bash
 python main.py
 ```
 
-Open your browser:
+Open http://127.0.0.1:8000.
 
-```text
-http://127.0.0.1:8000
-```
+Optional server settings:
 
-## 🧪 Tests
+| Variable | Default | Purpose |
+|---|---|---|
+| `NOVA_HOST` | `127.0.0.1` | Bind address |
+| `PORT` | `8000` | HTTP port |
+| `NOVA_RELOAD` | `false` | Enable Uvicorn reload when set to `true` |
 
-Run the automated unit tests from the project root:
+For local development, keep the default loopback host. Before exposing NOVA publicly, configure HTTPS, authentication, rate limiting, trusted origins and a production database.
+
+## API
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/` | Serves the web interface |
+| GET | `/api/health` | Lightweight health check |
+| POST | `/api/chat` | Sends a message and returns a reply and session ID |
+| POST | `/api/new_chat` | Creates a fresh session |
+
+Chat requests accept a non-empty message up to 4,000 characters. Session IDs are validated; newly created IDs use 128 bits of randomness. Existing 12-character hexadecimal IDs remain accepted for local history compatibility.
+
+## Tests and quality checks
+
+Run tests:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-The test suite covers offline assistant responses, arithmetic helpers, and JSON-backed conversation memory. GitHub Actions runs these tests on pushes and pull requests targeting `main`.
+Run lint:
 
-## ⚙️ Configuration
+```bash
+python -m pip install ruff
+ruff check .
+```
 
-| Variable | Description |
-|---|---|
-| `LLM_API_KEY` | API key for your compatible LLM provider |
-| `LLM_BASE_URL` | API base URL |
-| `LLM_MODEL` | Model identifier |
+The GitHub Actions workflow runs Python linting, compilation, unit tests, FastAPI import verification and a JavaScript syntax check on pushes to `main` and audit branches, and on pull requests targeting `main`.
 
-The default configuration uses the OpenAI-compatible API endpoint and `gpt-4o-mini`. Other compatible providers can be configured using their supported endpoint, model and credentials.
+## Storage and deployment notes
 
-## 🔌 API Endpoints
+The JSON memory store uses atomic file replacement and a process-local lock to reduce corruption and lost updates in a single-process deployment. It is **not** a multi-worker or multi-instance database. Use a transactional database before scaling horizontally.
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/` | Serves the NOVA interface |
-| POST | `/api/chat` | Sends a message and receives an assistant response |
-| POST | `/api/new_chat` | Creates a new conversation session |
+The health endpoint confirms that the API process responds; it does not validate third-party LLM availability.
 
-## 🔐 Privacy and Security
+## Security notes
 
-- API credentials are stored in local environment variables.
-- `.env` is excluded from version control.
-- Local conversation memory is stored in `data/memory.json`.
-- The local `data/` directory is excluded from the public repository.
+- Keep credentials in environment variables and out of version control.
+- The calculator parses a restricted arithmetic syntax; it does not execute arbitrary Python.
+- Request bodies and session identifiers are validated.
+- LLM errors are handled with a safe offline fallback and are not logged with credentials or prompt contents.
+- Local conversation history may contain personal information. Protect the machine and its data directory.
 
-Avoid storing sensitive personal information in local conversation history.
+## Author
 
-## 🌱 Future Improvements
-
-- Persistent conversation management and history controls.
-- More advanced AI tools and integrations.
-- Improved error handling and API observability.
-- Additional 3D interaction modes and visual effects.
-- Deployment with secure production configuration.
-
-## 👩‍💻 Author
-
-**Varnika Srivastava**
-
-GitHub: [@varnikaaa119-bit](https://github.com/varnikaaa119-bit)
-
----
-
-*Built as a personal AI assistant project exploring conversational AI, interactive 3D graphics and modern web application development.*
+**Varnika Srivastava** · [GitHub](https://github.com/varnikaaa119-bit)

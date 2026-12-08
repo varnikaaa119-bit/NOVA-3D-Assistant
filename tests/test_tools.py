@@ -16,8 +16,23 @@ class ToolTests(unittest.TestCase):
     def test_calculate_supports_power(self):
         self.assertEqual(tools.calculate("2^3"), "8")
 
-    def test_calculate_rejects_non_arithmetic_input(self):
+    def test_calculate_supports_multiplication_x(self):
+        self.assertEqual(tools.calculate("12 x 4"), "48")
+
+    def test_calculate_supports_unary_and_parentheses(self):
+        self.assertEqual(tools.calculate("-(5 + 3) * 2"), "-16")
+
+    def test_calculate_rejects_code_execution(self):
         self.assertIsNone(tools.calculate("__import__('os').getcwd()"))
+
+    def test_calculate_rejects_resource_exhaustion(self):
+        self.assertIsNone(tools.calculate("9 ** 999999999"))
+        self.assertIsNone(tools.calculate("9 ** 11"))
+        self.assertIsNone(tools.calculate("1" * 129))
+
+    def test_calculate_rejects_unsupported_syntax(self):
+        self.assertIsNone(tools.calculate("[1, 2, 3]"))
+        self.assertIsNone(tools.calculate("1 / 0"))
 
 
 if __name__ == "__main__":
