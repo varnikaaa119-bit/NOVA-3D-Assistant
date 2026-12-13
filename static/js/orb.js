@@ -288,8 +288,8 @@ window.addEventListener("nova:poked", () => { burst = 1.0; });
 
 function animate() {
   requestAnimationFrame(animate);
-  const t = clock.getElapsedTime();
   const dt = Math.min(clock.getDelta() || 0.016, 0.05);
+  const t = clock.elapsedTime;
 
   /* smooth state transitions */
   const k = 1 - Math.pow(0.001, dt);          // frame-rate independent lerp
