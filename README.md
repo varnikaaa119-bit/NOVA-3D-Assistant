@@ -131,20 +131,20 @@ Chat requests accept a non-empty message up to 4,000 characters. Session IDs are
 
 ## Tests and quality checks
 
-Run tests:
+Run the Python tests:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-Run lint:
+Run the optional Python linter locally:
 
 ```bash
 python -m pip install ruff
 ruff check .
 ```
 
-The GitHub Actions workflow runs Python linting, compilation, unit tests, FastAPI import verification and a JavaScript syntax check on pushes to `main` and audit branches, and on pull requests targeting `main`.
+GitHub Actions validates Python compilation, unit tests and FastAPI import, then checks the syntax of both frontend JavaScript modules with Node.js. These checks run on pushes to `main`, `audit/**` and `quality/**`, and on pull requests targeting `main`. Ruff is currently a manual local check, not a CI job.
 
 ## Storage and deployment notes
 

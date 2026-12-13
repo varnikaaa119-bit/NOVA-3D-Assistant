@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - 'audit/**'
+      - 'quality/**'
   pull_request:
     branches:
       - main
@@ -15,7 +16,7 @@ permissions:
 
 jobs:
   validate:
-    name: Validate Python application
+    name: Validate Python and frontend application
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -42,3 +43,13 @@ jobs:
       - name: Verify FastAPI application import
         run: >-
           python -c "import main; print('NOVA FastAPI application: OK')"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check frontend JavaScript syntax
+        run: |
+          node --check static/js/app.js
+          node --check static/js/orb.js
